@@ -1,374 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>True Spring</title>
-
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Spring Palette</title>
 <style>
-*{box-sizing:border-box;}
-
-body{
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-margin:0;
-background:#f5f2f1;
-}
-
-.container{
-max-width:900px;
-margin:auto;
-padding:8px 16px 16px;
-}
-
-.header{
-text-align:center;
-margin-bottom:8px;
-}
-
-.logo{
-display:block;
-max-width:220px;
-margin:0 auto 6px;
-}
-
-.header h1{
-font-family:Georgia,serif;
-font-weight:500;
-margin:0;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:14px;
-}
-
-.section-title{
-grid-column:1/-1;
-font-size:12px;
-letter-spacing:.15em;
-color:#6d7280;
-margin-top:14px;
-}
-
-.tile{
-aspect-ratio:1;
-border-radius:20px;
-cursor:pointer;
-}
-
-.lightbox{
-position:fixed;
-inset:0;
-display:none;
-z-index:999;
-}
-
-.lightbox.show{
-display:block;
-}
-
-.lightbox-color{
-position:absolute;
-inset:0;
-}
-
-.close-btn{
-position:absolute;
-top:32px;
-right:32px;
-width:36px;
-height:36px;
-border-radius:50%;
-border:none;
-background:rgba(255,255,255,.22);
-color:white;
-font-size:22px;
-display:flex;
-align-items:center;
-justify-content:center;
-backdrop-filter:blur(6px);
--webkit-backdrop-filter:blur(6px);
-cursor:pointer;
-}
-
-.controls{
-position:absolute;
-top:32px;
-right:84px;
-display:flex;
-gap:8px;
-}
-
-.btn{
-width:36px;
-height:36px;
-border-radius:50%;
-border:none;
-background:rgba(255,255,255,.22);
-color:white;
-font-size:16px;
-display:flex;
-align-items:center;
-justify-content:center;
-backdrop-filter:blur(6px);
--webkit-backdrop-filter:blur(6px);
-cursor:pointer;
-}
-
-.swipe{
-position:absolute;
-bottom:18px;
-left:50%;
-transform:translateX(-50%);
-color:white;
-letter-spacing:.15em;
-font-size:12px;
-}
-
-@media (max-width:640px){
-.logo{max-width:180px;}
-.grid{gap:12px;}
-.tile{border-radius:18px;}
-
-.close-btn{
-top:28px;
-right:28px;
-}
-
-.controls{
-top:28px;
-right:76px;
-}
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<div class="header">
-<img class="logo" src="logo.png" alt="Shades of Hue logo">
+body{font-family:Georgia,serif;background:#f5f2f1;color:#333;max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:28px;text-align:center} p.sub{text-align:center;color:#777;letter-spacing:2px;font-size:12px}
+h2{font-size:13px;letter-spacing:3px;color:#888;margin:28px 0 10px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.swatch{border-radius:20px;aspect-ratio:1;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.swatch span{position:absolute;left:10px;bottom:8px;right:10px;font-family:system-ui,sans-serif;font-size:11px;line-height:1.3;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.swatch.light span{color:#444;text-shadow:none}
+.badge{position:absolute;top:8px;right:8px;background:#fff;color:#333;font-family:system-ui,sans-serif;font-size:10px;padding:2px 6px;border-radius:20px}
+.note{background:#fff;border:1px solid #e5ddd9;border-radius:12px;padding:14px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}
+.lb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50}.lb.open{display:flex}.lb .lb-color{position:absolute;inset:0}.lb .lb-info{position:absolute;bottom:28px;left:0;right:0;color:#fff;text-align:center;font-family:system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-info b{font-size:15px;font-weight:500;letter-spacing:1px;display:block}.lb .lb-info span{display:none}.lb .lb-close{position:absolute;top:18px;right:22px;color:#fff;font-size:34px;background:none;border:none;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:44px;background:none;border:none;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-prev{left:14px}.lb .lb-next{right:14px}.lb .lb-hint{display:none}</style></head><body>
 <h1>True Spring</h1>
-<div>Tap color • Swipe to browse</div>
-</div>
-
-<div id="grid" class="grid"></div>
-
-</div>
-
-<div id="lightbox" class="lightbox">
-<div id="lightboxColor" class="lightbox-color"></div>
-
-<button id="close" class="close-btn">×</button>
-
-<div class="controls">
-<button id="prev" class="btn">←</button>
-<button id="next" class="btn">→</button>
-</div>
-
-<div class="swipe">SWIPE</div>
-</div>
-
+<p class="sub">Tap color &bull; Swipe to browse</p>
+<div id="app"></div>
+<div class="lb" id="lb"><div class="lb-color" id="lbColor"></div><button class="lb-close" id="lbClose">&times;</button><button class="lb-arrow lb-prev" id="lbPrev">&#8249;</button><button class="lb-arrow lb-next" id="lbNext">&#8250;</button><div class="lb-info"><b id="lbName"></b><span id="lbHex"></span></div><div class="lb-hint">SWIPE &bull; TAP HEX TO COPY</div></div>
 <script>
-
-const groups = [
-
-{
-title:"TRUE SPRING NEUTRALS",
-colors:[
-"#FFF8EA",
-"#F4E2C6",
-"#E9CF9C",
-"#D9B07C",
-"#C2A362",
-"#7D5B41"
-]
-},
-
-{
-title:"LIGHT WARM BASICS",
-colors:[
-"#F6E7C9",
-"#F1D79E",
-"#E9BE8D",
-"#E7D26E",
-"#BECB57",
-"#9CB94C"
-]
-},
-
-{
-title:"PEACHES + APRICOTS",
-colors:[
-"#F3C0A5",
-"#EDAD89",
-"#E98B63",
-"#E68159",
-"#F2C88C",
-"#E7B25D"
-]
-},
-
-{
-title:"CORALS + SALMONS",
-colors:[
-"#F36E6D",
-"#EA655F",
-"#E67F63",
-"#E97A57",
-"#E54849",
-"#DF8777"
-]
-},
-
-{
-title:"WARM REDS",
-colors:[
-"#E83B44",
-"#E2473E",
-"#DB5B3A",
-"#C95931",
-"#B84A2A"
-]
-},
-
-{
-title:"YELLOWS",
-colors:[
-"#F5DB72",
-"#F0C845",
-"#EDB24A",
-"#E8D56D",
-"#D8B348"
-]
-},
-
-{
-title:"YELLOW GREENS",
-colors:[
-"#B7C84B",
-"#AFC54A",
-"#9FBE48",
-"#8BB84B",
-"#77B64E"
-]
-},
-
-{
-title:"GREENS",
-colors:[
-"#72B94E",
-"#53B44B",
-"#3DA63F",
-"#23944F",
-"#1E8F63",
-"#1B8862"
-]
-},
-
-{
-title:"AQUAS + TURQUOISES",
-colors:[
-"#55BBAA",
-"#49B3B4",
-"#31ACAF",
-"#2CA5B7",
-"#2499A8",
-"#1E8F9B"
-]
-},
-
-{
-title:"SPRING BLUES",
-colors:[
-"#A1BBDF",
-"#839ACA",
-"#6F88C4",
-"#4D7AC3",
-"#2B75C0"
-]
-},
-
-{
-title:"WARM PERIWINKLES",
-colors:[
-"#7E71B8",
-"#6F63AD"
-]
-}
-
-];
-
-const grid=document.getElementById("grid");
-const lightbox=document.getElementById("lightbox");
-const lightboxColor=document.getElementById("lightboxColor");
-
-let all=[];
-let index=0;
-let startX=0;
-
-groups.forEach(group=>{
-
-const title=document.createElement("div");
-title.className="section-title";
-title.textContent=group.title;
-grid.appendChild(title);
-
-group.colors.forEach(color=>{
-
-all.push(color);
-
-const tile=document.createElement("div");
-tile.className="tile";
-tile.style.background=color;
-
-tile.onclick=()=>{
-index=all.indexOf(color);
-open();
-};
-
-grid.appendChild(tile);
-
+const groups=[["True Spring Neutrals",[["Cream","#FFF8EA"],["Pale Camel","#F4E2C6"],["Warm Sand","#E9CF9C"],["Golden Tan","#D9B07C"],["Camel","#C2A362"],["Warm Brown","#7D5B41"]]], ["Light Warm Basics",[["Pale Cream","#F6E7C9"],["Light Peach Cream","#F1D79E"],["Soft Apricot Cream","#E9BE8D"],["Pale Golden Yellow","#E7D26E"],["Light Leaf Green","#9CB94C"]]], ["Peaches + Apricots",[["Pale Peach","#F3C0A5"],["Soft Peach","#EDAD89"],["Apricot","#E98B63"],["Deep Apricot","#E68159"],["Pale Golden Peach","#F2C88C"],["Golden Apricot","#E7B25D"]]], ["Corals + Salmons",[["Coral","#F36E6D"],["Soft Coral","#EA655F"],["Salmon Coral","#E67F63"],["Salmon","#E97A57"],["Warm Coral Red","#E54849"],["Soft Salmon","#DF8777"]]], ["Warm Reds",[["Bright Warm Red","#E83B44"],["Warm Red","#E2473E"],["Brick Red","#DB5B3A"],["Terracotta Red","#C95931"],["Deep Brick","#B84A2A"]]], ["Yellows",[["Pale Yellow","#F5DB72"],["Golden Yellow","#F0C845"],["Warm Yellow","#EDB24A"],["Light Golden Yellow","#E8D56D"],["Deep Golden Yellow","#D8B348"]]], ["Yellow Greens",[["Chartreuse","#BECB57"],["Leaf Green","#B7C84B"],["Yellow Green","#AFC54A"],["Lime Green","#9FBE48"],["Spring Green","#8BB84B"],["Bright Leaf Green","#77B64E"]]], ["Greens",[["Light Green","#72B94E"],["Spring Green","#53B44B"],["Bright Green","#3DA63F"],["Emerald Green","#23944F"],["Deep Emerald","#1E8F63"],["Teal Green","#1B8862"]]], ["Aquas + Turquoises",[["Aqua","#55BBAA"],["Turquoise","#49B3B4"],["Bright Turquoise","#31ACAF"],["Deep Turquoise","#2CA5B7"],["Teal Aqua","#2499A8"],["Deep Teal","#1E8F9B"]]], ["Spring Blues",[["Warm Spring Blue","#7FB5E0"],["Soft Blue","#839ACA"],["Cornflower Blue","#6F88C4"],["Royal Blue","#4D7AC3"],["Deep Royal Blue","#2B75C0"]]], ["Warm Periwinkles",[["Warm Violet","#9B7ED9"],["Warm Lilac","#B48ED6"]]]];
+const app=document.getElementById('app');
+groups.forEach(([title,colors])=>{
+  const h=document.createElement('h2'); h.textContent=title; app.appendChild(h);
+  const g=document.createElement('div'); g.className='grid'; app.appendChild(g);
+  colors.forEach(([name,hex,isNew])=>{
+    const d=document.createElement('div'); d.className='swatch'; d.style.background=hex;
+    const r=parseInt(hex.slice(1,3),16), gg=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+    if(r+gg+b>560) d.classList.add('light');
+    d.innerHTML=`<span>${name}<br>${hex}</span>`;
+    d.onclick=()=>{const idx=flat.findIndex(([nn,hh])=>hh===hex);show(idx>=0?idx:0)};
+    g.appendChild(d);
+  });
 });
-
-});
-
-function open(){
-lightbox.classList.add("show");
-render();
-}
-
-function render(){
-lightboxColor.style.background=all[index];
-}
-
-function next(){
-index=(index+1)%all.length;
-render();
-}
-
-function prev(){
-index=(index-1+all.length)%all.length;
-render();
-}
-
-document.getElementById("close").onclick=()=>lightbox.classList.remove("show");
-document.getElementById("next").onclick=next;
-document.getElementById("prev").onclick=prev;
-
-lightbox.addEventListener("touchstart",e=>{
-startX=e.touches[0].clientX;
-});
-
-lightbox.addEventListener("touchend",e=>{
-let diff=e.changedTouches[0].clientX-startX;
-if(Math.abs(diff)<40)return;
-diff<0?next():prev();
-});
-
-</script>
-
-</body>
-</html>
+const flat=[]; groups.forEach(([g,cs])=>cs.forEach(([n,h])=>flat.push([n,h])));
+let cur=0;
+const lb=document.getElementById('lb');
+function show(i){cur=(i+flat.length)%flat.length;const [n,h]=flat[cur];document.getElementById('lbColor').style.background=h;document.getElementById('lbName').textContent=n;document.getElementById('lbHex').textContent=h;lb.classList.add('open');}
+function hide(){lb.classList.remove('open');}
+document.getElementById('lbClose').onclick=hide;
+document.getElementById('lbPrev').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbNext').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.onclick=e=>{if(e.target.id==='lbColor') hide()};
+document.getElementById('lbName').onclick=e=>{e.stopPropagation();navigator.clipboard&&navigator.clipboard.writeText(flat[cur][1])};
+let sx=null; lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true}); lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));sx=null},{passive:true});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+</script></body></html>
